@@ -14,7 +14,8 @@ const upload = multer({ storage });
 
 router.route("/")
 .get(wrapAsync(listingController.index))
-.post(isLoggedIn,upload.single('listing[image]'),validateListing,wrapAsync(listingController.createListing));
+// .post(isLoggedIn,upload.array("listing[images]", 5),validateListing,wrapAsync(listingController.createListing));
+.post(isLoggedIn,upload.array("images", 5),validateListing,wrapAsync(listingController.createListing));
 
 //new route
 router.get("/new",isLoggedIn,listingController.renderNewForm);

@@ -120,3 +120,20 @@ body{
    padding-left: 0;
    padding-right: 0;
 }
+
+/* smoother UI */
+.card{
+  border-radius: 12px !important;
+}
+
+/* image hover effect */
+.image-grid img:hover{
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+/* buttons */
+.btn-dark{
+  border-radius: 8px;
+}
+

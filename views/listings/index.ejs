@@ -1,155 +1,4 @@
-<!-- <% layout("/layouts/boilerplate")%>
 
-   <style>
-    #filters{
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .filter{
-      text-align: center;
-      margin-right: 2rem;
-      margin-top:2rem;
-      opacity:0.7;
-    }
-
-    .filter:hover{
-      opacity: 1;
-      cursor:pointer;
-    }
-
-    .filter p{
-      font-size: 0.8rem;
-    }
-
-    .filter{
-  text-decoration: none;
-  color: black;
-}
-
-.active{
-  opacity: 1;
-  font-weight: bold;
-}
-
-.tax-info{
-  display:none;
-}
-
-.tax-toggle{
-  border:1px solid black;
-  border-radius: 1rem;
-  height:3.5rem;
-  padding:1rem;
-  margin-left: 2rem;
-  display: flex;
-  align-items: center;
-}
-</style>
-
-<div id="filters">
-
-  <a href="/listings?category=Trending" class="filter <%= category === 'Trending' ? 'active' : '' %>">
-    <div><i class="fa-solid fa-fire"></i></div>
-    <p>Trending</p>
-  </a>
-
-  <a href="/listings?category=Rooms" class="filter <%= category === 'Rooms' ? 'active' : '' %>">
-    <div><i class="fa-solid fa-bed"></i></div>
-    <p>Rooms</p>
-  </a>
-
-  <a href="/listings?category=Iconic Cities" class="filter <%= category === 'Iconic Cities' ? 'active' : '' %>">
-    <div><i class="fa-solid fa-city"></i></div>
-    <p>Iconic Cities</p>
-  </a>
-
-  <a href="/listings?category=Mountains" class="filter <%= category === 'Mountains' ? 'active' : '' %>">
-    <div><i class="fa-solid fa-mountain-sun"></i></div>
-    <p>Mountains</p>
-  </a>
-
-  <a href="/listings?category=Castles" class="filter <%= category === 'Castles' ? 'active' : '' %>">
-    <div><i class="fa-brands fa-fort-awesome"></i></div>
-    <p>Castles</p>
-  </a>
-
-  <a href="/listings?category=Amazing Pools" class="filter <%= category === 'Amazing Pools' ? 'active' : '' %>">
-    <div><i class="fa-solid fa-person-swimming"></i></div>
-    <p>Amazing Pools</p>
-  </a>
-
-  <a href="/listings?category=Camping" class="filter <%= category === 'Camping' ? 'active' : '' %>">
-    <div><i class="fa-solid fa-campground"></i></div>
-    <p>Camping</p>
-  </a>
-
-  <a href="/listings?category=Farms" class="filter <%= category === 'Farms' ? 'active' : '' %>">
-    <div><i class="fa-solid fa-cow"></i></div>
-    <p>Farms</p>
-  </a>
-
-  <a href="/listings?category=Arctic" class="filter <%= category === 'Arctic' ? 'active' : '' %>">
-    <div><i class="fa-regular fa-snowflake"></i></div>
-    <p>Arctic</p>
-  </a>
-
-  <a href="/listings?category=Beach" class="filter <%= category === 'Beach' ? 'active' : '' %>">
-  <div><i class="fa-solid fa-umbrella-beach"></i></div>
-  <p>Beach</p>
-</a>
-
-<a href="/listings?category=Desert" class="filter <%= category === 'Desert' ? 'active' : '' %>">
-  <div><i class="fa-solid fa-sun"></i></div>
-  <p>Desert</p>
-</a>
-
-  <div class="tax-toggle">
-    <div class="form-check-reverse form-switch">
-  <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
-  <label class="form-check-label" for="flexSwitchCheckDefault">Display total after taxes</label>
-</div>
-  </div>
-
-</div>
-
-
-<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
-     <% for(let listing of allListings){ %>
-        <a href="/listings/<%= listing._id%> " class="listing-link">
-     <div class="card col listing-card">
-     <img 
-     src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 20rem; object-fit: cover;">
-     <div class="card-img-overlay"></div>
-     <div class="card-body">
-     <p class="card-text">
-     <b> <%= listing.title %></b><br>
-       &#8377; <%= listing.price.toLocaleString("en-IN") %>/night
-       <i class="tax-info"> &nbsp; &nbsp; +18% GST</i>
-    </p>
-  </div>
-</div>
- </a>
- <% }%>
-</div>
-
-<script>
-  let taxSwitch=document.getElementById("flexSwitchCheckDefault");
-  taxSwitch.addEventListener("click",()=>{
-    let taxInfo=document.getElementsByClassName("tax-info");
-    for(info of taxInfo){
-      if(info.style.display != "inline"){
-         info.style.display="inline";
-      }else{
-        info.style.display="none";
-      }
-     
-    }
-  })
-  </script>
-
- -->
 
 
 
@@ -157,23 +6,25 @@
  <% layout("/layouts/boilerplate")%>
 
 <style>
+/* ===== FILTER BAR ===== */
 #filters{
   display: flex;
   align-items: center;
-  overflow: hidden; /* 🔥 important */
+  gap: 1rem;
 }
 
-/* ✅ scrollable category container */
+/* scroll container */
 .filter-container{
   display: flex;
   overflow-x: auto;
-  gap: 2rem;
+  gap: 1rem;
   flex: 1;
-  white-space: nowrap;   /* 🔥 prevent wrapping */
+  white-space: nowrap;
   scroll-behavior: smooth;
+  padding-bottom: 5px;
 }
 
-/* hide scrollbar */
+/* scrollbar */
 .filter-container::-webkit-scrollbar{
   height: 6px;
 }
@@ -182,155 +33,222 @@
   border-radius: 10px;
 }
 
-/* filter items */
+/* filter item */
 .filter{
-  flex: 0 0 auto;       /* 🔥 prevent shrink */
-  min-width: 90px;      /* 🔥 force overflow */
+  flex: 0 0 auto;
+  min-width: 90px;
   text-align: center;
-  opacity:0.7;
+  padding: 8px 10px;
+  border-radius: 20px;
+  transition: 0.2s;
   text-decoration: none;
   color: black;
+  opacity: 0.8;
 }
 
 .filter:hover{
+  background-color: #f1f1f1;
   opacity: 1;
-  cursor:pointer;
+}
+
+.filter i{
+  font-size: 1.2rem;
 }
 
 .filter p{
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  margin-bottom: 0;
 }
 
+/* active */
 .active{
+  background-color: black;
+  color: white !important;
   opacity: 1;
-  font-weight: bold;
 }
 
-.tax-info{
-  display:none;
-}
-
-/* ✅ fixed toggle */
+/* toggle */
 .tax-toggle{
-  border:1px solid black;
-  border-radius: 1rem;
-  height:3.25rem;
-  padding:1rem;
-  margin-left: 1rem;
+  border:1px solid #ddd;
+  border-radius: 12px;
+  padding: 10px;
   display: flex;
   align-items: center;
   white-space: nowrap;
-  flex-shrink: 0;   /* 🔥 important */
+}
+
+/* ===== CARDS ===== */
+.listing-card{
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: #fff;
+}
+
+.listing-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* image */
+.img-wrapper{
+  overflow: hidden;
+}
+
+.img-wrapper img{
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.listing-card:hover img{
+  transform: scale(1.05);
+}
+
+/* text */
+.card-body{
+  padding: 12px !important;
+}
+
+.card-title{
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.card-location{
+  font-size: 0.8rem;
+  color: #777;
+}
+
+.card-price{
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+/* tax */
+.tax-info{
+  display:none;
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* link */
+.listing-link{
+  text-decoration: none;
+  color: inherit;
 }
 </style>
 
+
+<!-- ===== FILTER BAR ===== -->
 <div id="filters">
 
-  <!-- ✅ SCROLLABLE FILTERS -->
   <div class="filter-container">
 
-    <a href="/listings?category=Trending" class="filter <%= category === 'Trending' ? 'active' : '' %>">
-      <div><i class="fa-solid fa-fire"></i></div>
-      <p>Trending</p>
-    </a>
+    <% const categories = ["Trending","Rooms","Iconic Cities","Mountains","Castles","Amazing Pools","Camping","Farms","Arctic","Beach","Desert"]; %>
 
-    <a href="/listings?category=Rooms" class="filter <%= category === 'Rooms' ? 'active' : '' %>">
-      <div><i class="fa-solid fa-bed"></i></div>
-      <p>Rooms</p>
-    </a>
+    <% categories.forEach(cat => { %>
+      <a href="/listings?category=<%= cat %>" 
+         class="filter <%= category === cat ? 'active' : '' %>">
 
-    <a href="/listings?category=Iconic Cities" class="filter <%= category === 'Iconic Cities' ? 'active' : '' %>">
-      <div><i class="fa-solid fa-city"></i></div>
-      <p>Iconic Cities</p>
-    </a>
+        <div>
+          <% if(cat === "Trending"){ %><i class="fa-solid fa-fire"></i><% } %>
+          <% if(cat === "Rooms"){ %><i class="fa-solid fa-bed"></i><% } %>
+          <% if(cat === "Iconic Cities"){ %><i class="fa-solid fa-city"></i><% } %>
+          <% if(cat === "Mountains"){ %><i class="fa-solid fa-mountain-sun"></i><% } %>
+          <% if(cat === "Castles"){ %><i class="fa-brands fa-fort-awesome"></i><% } %>
+          <% if(cat === "Amazing Pools"){ %><i class="fa-solid fa-person-swimming"></i><% } %>
+          <% if(cat === "Camping"){ %><i class="fa-solid fa-campground"></i><% } %>
+          <% if(cat === "Farms"){ %><i class="fa-solid fa-cow"></i><% } %>
+          <% if(cat === "Arctic"){ %><i class="fa-regular fa-snowflake"></i><% } %>
+          <% if(cat === "Beach"){ %><i class="fa-solid fa-umbrella-beach"></i><% } %>
+          <% if(cat === "Desert"){ %><i class="fa-solid fa-sun"></i><% } %>
+        </div>
 
-    <a href="/listings?category=Mountains" class="filter <%= category === 'Mountains' ? 'active' : '' %>">
-      <div><i class="fa-solid fa-mountain-sun"></i></div>
-      <p>Mountains</p>
-    </a>
-
-    <a href="/listings?category=Castles" class="filter <%= category === 'Castles' ? 'active' : '' %>">
-      <div><i class="fa-brands fa-fort-awesome"></i></div>
-      <p>Castles</p>
-    </a>
-
-    <a href="/listings?category=Amazing Pools" class="filter <%= category === 'Amazing Pools' ? 'active' : '' %>">
-      <div><i class="fa-solid fa-person-swimming"></i></div>
-      <p>Amazing Pools</p>
-    </a>
-
-    <a href="/listings?category=Camping" class="filter <%= category === 'Camping' ? 'active' : '' %>">
-      <div><i class="fa-solid fa-campground"></i></div>
-      <p>Camping</p>
-    </a>
-
-    <a href="/listings?category=Farms" class="filter <%= category === 'Farms' ? 'active' : '' %>">
-      <div><i class="fa-solid fa-cow"></i></div>
-      <p>Farms</p>
-    </a>
-
-    <a href="/listings?category=Arctic" class="filter <%= category === 'Arctic' ? 'active' : '' %>">
-      <div><i class="fa-regular fa-snowflake"></i></div>
-      <p>Arctic</p>
-    </a>
-
-    <a href="/listings?category=Beach" class="filter <%= category === 'Beach' ? 'active' : '' %>">
-      <div><i class="fa-solid fa-umbrella-beach"></i></div>
-      <p>Beach</p>
-    </a>
-
-    <a href="/listings?category=Desert" class="filter <%= category === 'Desert' ? 'active' : '' %>">
-      <div><i class="fa-solid fa-sun"></i></div>
-      <p>Desert</p>
-    </a>
+        <p><%= cat %></p>
+      </a>
+    <% }) %>
 
   </div>
 
-  <!-- ✅ FIXED TAX TOGGLE -->
   <div class="tax-toggle">
-    <div class="form-check-reverse form-switch">
-      <input class="form-check-input" type="checkbox" id="flexSwitchCheckDefault">
-      <label class="form-check-label">Display total after taxes</label>
+    <div class="form-check form-switch">
+      <input class="form-check-input" type="checkbox" id="taxSwitch">
+      <label class="form-check-label">Taxes</label>
     </div>
   </div>
 
 </div>
 
 
-<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+<!-- ===== LISTINGS ===== -->
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4 mt-2">
+
 <% for(let listing of allListings){ %>
-<a href="/listings/<%= listing._id%>" class="listing-link">
-<div class="card col listing-card">
-<img src="<%= listing.image.url %>" class="card-img-top" style="height: 20rem; object-fit: cover;">
-<div class="card-body">
-<p class="card-text">
-<b><%= listing.title %></b><br>
-&#8377; <%= listing.price.toLocaleString("en-IN") %>/night
-<i class="tax-info"> &nbsp; +18% GST</i>
-</p>
-</div>
-</div>
-</a>
+
+  <div class="col">
+    <a href="/listings/<%= listing._id %>" class="listing-link">
+
+      <div class="card listing-card h-100">
+
+        <div class="img-wrapper">
+
+          <%
+          let img;
+
+          if (listing.images && listing.images.length > 0) {
+            img = listing.images[0].url;   // ✅ new multi images
+          } else if (listing.image && listing.image.url) {
+            img = listing.image.url;       // ✅ old single image
+          } else {
+            img = "/default.jpg";          // ✅ fallback
+          }
+          %>
+
+          <img src="<%= img %>" alt="listing_image">
+
+        </div>
+
+        <div class="card-body">
+
+          <div class="card-title"><%= listing.title %></div>
+
+          <div class="card-location">
+            <%= listing.location %>, <%= listing.country %>
+          </div>
+
+          <div class="card-price">
+            ₹ <%= listing.price.toLocaleString("en-IN") %> / night
+            <span class="tax-info">+18% GST</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </a>
+  </div>
+
 <% } %>
+
 </div>
 
 
 <script>
-let taxSwitch=document.getElementById("flexSwitchCheckDefault");
+const taxSwitch = document.getElementById("taxSwitch");
 
 taxSwitch.addEventListener("click",()=>{
-  let taxInfo=document.getElementsByClassName("tax-info");
+  const taxInfo = document.getElementsByClassName("tax-info");
 
   for(let info of taxInfo){
-    if(info.style.display !== "inline"){
-      info.style.display="inline";
-    }else{
-      info.style.display="none";
-    }
+    info.style.display = (info.style.display === "inline") ? "none" : "inline";
   }
 });
 
-/* ✅ horizontal scroll using mouse */
+/* horizontal scroll */
 const container = document.querySelector(".filter-container");
 
 container.addEventListener("wheel",(e)=>{
